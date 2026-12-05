@@ -47,13 +47,17 @@ def estimate_channel(secrets: Sequence[str], outputs: Sequence[str]) -> Channel:
     """
     Estimate the channel from one (secret, answer) pair per person.
 
-    High-cardinality numeric answers (e.g. noisy scores) are binned into
+    High-cardinality numeric answers (e.g. noisy values) are binned into
     quantiles, with fewer bins for small cohorts so cells keep enough mass.
     """
     secrets = [str(s) for s in secrets]
     outputs = [str(o) for o in outputs]
-    if len(set(outputs)) > MAX_CATEGORICAL_LEVELS and _is_numeric(outputs):
-        outputs = discretize(outputs, n_bins=max(2, min(10, len(outputs) // 50)))
+    numeric = [i for i, o in enumerate(outputs) if _is_numeric([o])]
+    if len({outputs[i] for i in numeric}) > MAX_CATEGORICAL_LEVELS:
+        # Non-numeric answers such as "no record" stay categories of their own.
+        binned = discretize([outputs[i] for i in numeric], n_bins=max(2, min(10, len(numeric) // 50)))
+        for i, b in zip(numeric, binned):
+            outputs[i] = b
 
     secret_labels = sorted(set(secrets))
     output_labels = sorted(set(outputs))

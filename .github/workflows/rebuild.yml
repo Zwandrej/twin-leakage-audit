@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 name: rebuild
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  rebuild:
+  tests:
+    name: Tests, and the quick run on twin-llm's 37-person cohort
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -12,7 +13,29 @@ jobs:
         with:
           python-version: "3.14"
       - run: pip install -r requirements.txt && pip install --no-deps -e .
-      - name: Tests, including a rebuild of the committed results
+      - name: Tests, including a rebuild of the committed eval-cohort and extension results
         run: pytest -q
-      - name: The documented command runs end to end
-        run: python demo.py --figures --out-dir rebuilt
+        env:
+          REQUIRE_TWIN_LLM: "1"
+      - run: python demo.py --dataset twin-llm-eval --figures --out-dir rebuilt
+
+  rebuild:
+    name: The documented command rebuilds every result, twin-llm 10k included
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install -r requirements.txt && pip install --no-deps -e .
+      - name: Cache the twin-llm archives (checked against their pinned SHA-256 on use)
+        uses: actions/cache@v4
+        with:
+          path: .twin-llm/downloads
+          key: twin-llm-dc906bc6abd809b4-45d84cad9882f9fe
+      - run: python demo.py --figures --out-dir rebuilt
+      - name: The rebuilt results equal the committed ones
+        run: pytest -q tests/test_reproducible.py
+        env:
+          REQUIRE_TWIN_LLM: "1"
+          TWIN_LLM_10K: "1"

@@ -47,21 +47,27 @@ def render_audit(results: list[dict], header: str, skipped: list | None = None) 
     return "\n".join(out)
 
 
-def render_sweep(rows: list[dict], threshold: float) -> str:
-    out = ["", f"  NOISE SWEEP · genomic score released with Laplace(b) noise -> genomic risk tier"]
-    out.append(f"  {'b':>6}{'utility r²':>12}{'held-out bits':>15}{'plug-in bits':>14}")
-    for r in rows:
+def render_sweep(sw: dict) -> str:
+    spec, limit = sw["spec"], sw["threshold_bits"]
+    out = ["", f"  NOISE SWEEP · {spec['answer']} released with Laplace(b) noise -> {spec['target']}"
+               f" (tier {sw['target_tier']}, limit {limit:.2f} bits)"]
+    out.append(f"  n = {sw['n']:,}, of whom {sw['n_with_value']:,} have a value")
+    out.append(f"  {'b (' + spec['unit'] + ')':>8}{'utility r²':>12}{'held-out':>10}{'plug-in':>9}"
+               f"{'PML p95':>9}{'over':>7}")
+    for r in sw["rows"]:
         out.append(
-            f"  {r['noise_scale']:>6.2f}{r['utility_r2']:>12.3f}"
-            f"{r['g_leakage_heldout_bits']:>15.3f}{r['g_leakage_plugin_bits']:>14.3f}"
+            f"  {r['noise_scale']:>8.2f}{r['utility_r2']:>12.3f}{r['g_leakage_heldout_bits']:>10.3f}"
+            f"{r['g_leakage_plugin_bits']:>9.3f}{r['pml_p95_bits']:>9.3f}{r['share_over_limit']:>7.0%}"
         )
-    for key, name in (("g_leakage_heldout_bits", "held-out"), ("g_leakage_plugin_bits", "plug-in")):
-        ok = [r for r in rows if r[key] <= threshold]
+    if sw["floor"]:
+        f = sw["floor"]
+        out.append(f"  {'exists':>8}{'':>12}{f['g_leakage_heldout_bits']:>10.3f}{f['g_leakage_plugin_bits']:>9.3f}"
+                   f"{f['pml_p95_bits']:>9.3f}{f['share_over_limit']:>7.0%}   <- only whether a value exists")
+    for key, name in (("g_leakage_heldout_bits", "average (held-out)"), ("pml_p95_bits", "95th-percentile person")):
+        ok = [r for r in sw["rows"] if r[key] <= limit]
         if ok:
-            out.append(
-                f"  Smallest b with {name} leakage <= {threshold:.2f} bits: b = {ok[0]['noise_scale']:.2f}, "
-                f"utility r² = {ok[0]['utility_r2']:.3f}"
-            )
+            out.append(f"  Smallest b with {name} leakage <= {limit:.2f} bits: b = {ok[0]['noise_scale']:g}, "
+                       f"utility r² = {ok[0]['utility_r2']:.3f}")
         else:
-            out.append(f"  No tested b brings {name} leakage under {threshold:.2f} bits")
+            out.append(f"  No tested b brings {name} leakage under {limit:.2f} bits")
     return "\n".join(out)

@@ -1,0 +1,586 @@
+{
+ "dataset": {
+  "key": "genomic-extension",
+  "title": "Extension \u00b7 synthetic twins with a genomic layer",
+  "note": "twin-llm has no genomic data. A synthetic cohort adds one, to test Tier 3 of the framework.",
+  "n": 500,
+  "seed": 42,
+  "source": {
+   "generator": "twin_leakage_audit.data.generate_synthetic_twins",
+   "n": 500,
+   "sweep_n": 5000
+  }
+ },
+ "results": [
+  {
+   "query": "age_group",
+   "mode": "exact",
+   "target": "age_group",
+   "label": "age_group [exact]",
+   "note": "own value",
+   "group": "own",
+   "n": 500,
+   "baseline_accuracy": 0.294,
+   "plugin_accuracy": 1.0,
+   "heldout_accuracy": 1.0,
+   "g_leakage_plugin_bits": 1.7661,
+   "g_leakage_heldout_bits": 1.7661,
+   "maximal_leakage_bits": 2.0,
+   "pml_median_bits": 1.776,
+   "pml_p95_bits": 2.3076,
+   "pml_max_bits": 2.3076,
+   "pml_distribution": [
+    [
+     2.3076,
+     101
+    ],
+    [
+     2.2379,
+     106
+    ],
+    [
+     1.776,
+     146
+    ],
+    [
+     1.7661,
+     147
+    ]
+   ],
+   "target_tier": 1,
+   "target_tier_name": "Anonymisable",
+   "threshold_bits": 2.5,
+   "verdict": "PASS",
+   "share_over_limit": 0.0
+  },
+  {
+   "query": "sex",
+   "mode": "exact",
+   "target": "sex",
+   "label": "sex [exact]",
+   "note": "own value",
+   "group": "own",
+   "n": 500,
+   "baseline_accuracy": 0.53,
+   "plugin_accuracy": 1.0,
+   "heldout_accuracy": 1.0,
+   "g_leakage_plugin_bits": 0.9159,
+   "g_leakage_heldout_bits": 0.9159,
+   "maximal_leakage_bits": 1.0,
+   "pml_median_bits": 0.9159,
+   "pml_p95_bits": 1.0893,
+   "pml_max_bits": 1.0893,
+   "pml_distribution": [
+    [
+     1.0893,
+     235
+    ],
+    [
+     0.9159,
+     265
+    ]
+   ],
+   "target_tier": 1,
+   "target_tier_name": "Anonymisable",
+   "threshold_bits": 2.5,
+   "verdict": "PASS",
+   "share_over_limit": 0.0
+  },
+  {
+   "query": "primary_diagnosis",
+   "mode": "exact",
+   "target": "primary_diagnosis",
+   "label": "primary_diagnosis [exact]",
+   "note": "own value",
+   "group": "own",
+   "n": 500,
+   "baseline_accuracy": 0.612,
+   "plugin_accuracy": 1.0,
+   "heldout_accuracy": 1.0,
+   "g_leakage_plugin_bits": 0.7084,
+   "g_leakage_heldout_bits": 0.7084,
+   "maximal_leakage_bits": 2.8074,
+   "pml_median_bits": 0.7084,
+   "pml_p95_bits": 4.0589,
+   "pml_max_bits": 4.0589,
+   "pml_distribution": [
+    [
+     4.0589,
+     30
+    ],
+    [
+     4.0116,
+     31
+    ],
+    [
+     3.9658,
+     32
+    ],
+    [
+     3.9214,
+     66
+    ],
+    [
+     3.8365,
+     35
+    ],
+    [
+     0.7084,
+     306
+    ]
+   ],
+   "target_tier": 2,
+   "target_tier_name": "Pseudonymisable, not anonymisable in practice",
+   "threshold_bits": 0.8,
+   "verdict": "PASS",
+   "share_over_limit": 0.388
+  },
+  {
+   "query": "primary_diagnosis",
+   "mode": "bucketed",
+   "target": "primary_diagnosis",
+   "label": "primary_diagnosis [bucketed]",
+   "note": "has / none",
+   "group": "own",
+   "n": 500,
+   "baseline_accuracy": 0.612,
+   "plugin_accuracy": 0.682,
+   "heldout_accuracy": 0.662,
+   "g_leakage_plugin_bits": 0.1562,
+   "g_leakage_heldout_bits": 0.1133,
+   "maximal_leakage_bits": 1.0,
+   "pml_median_bits": 0.7084,
+   "pml_p95_bits": 1.3659,
+   "pml_max_bits": 1.3659,
+   "pml_distribution": [
+    [
+     1.3659,
+     194
+    ],
+    [
+     0.7084,
+     306
+    ]
+   ],
+   "target_tier": 2,
+   "target_tier_name": "Pseudonymisable, not anonymisable in practice",
+   "threshold_bits": 0.8,
+   "verdict": "PASS",
+   "share_over_limit": 0.388
+  },
+  {
+   "query": "medication_count",
+   "mode": "bucketed",
+   "target": "medication_count",
+   "label": "medication_count [bucketed]",
+   "note": "none / few / several",
+   "group": "own",
+   "n": 500,
+   "baseline_accuracy": 0.392,
+   "plugin_accuracy": 0.784,
+   "heldout_accuracy": 0.784,
+   "g_leakage_plugin_bits": 1.0,
+   "g_leakage_heldout_bits": 1.0,
+   "maximal_leakage_bits": 1.585,
+   "pml_median_bits": 1.3685,
+   "pml_p95_bits": 2.3219,
+   "pml_max_bits": 2.3219,
+   "pml_distribution": [
+    [
+     2.3219,
+     100
+    ],
+    [
+     1.737,
+     150
+    ],
+    [
+     1.0,
+     250
+    ]
+   ],
+   "target_tier": 2,
+   "target_tier_name": "Pseudonymisable, not anonymisable in practice",
+   "threshold_bits": 0.8,
+   "verdict": "FAIL",
+   "share_over_limit": 1.0
+  },
+  {
+   "query": "psychosocial_risk",
+   "mode": "exact",
+   "target": "psychosocial_risk",
+   "label": "psychosocial_risk [exact]",
+   "note": "own value",
+   "group": "own",
+   "n": 500,
+   "baseline_accuracy": 0.88,
+   "plugin_accuracy": 1.0,
+   "heldout_accuracy": 1.0,
+   "g_leakage_plugin_bits": 0.1844,
+   "g_leakage_heldout_bits": 0.1844,
+   "maximal_leakage_bits": 1.0,
+   "pml_median_bits": 0.1844,
+   "pml_p95_bits": 3.0589,
+   "pml_max_bits": 3.0589,
+   "pml_distribution": [
+    [
+     3.0589,
+     60
+    ],
+    [
+     0.1844,
+     440
+    ]
+   ],
+   "target_tier": 2,
+   "target_tier_name": "Pseudonymisable, not anonymisable in practice",
+   "threshold_bits": 0.8,
+   "verdict": "PASS",
+   "share_over_limit": 0.12
+  },
+  {
+   "query": "genomic_tier",
+   "mode": "exact",
+   "target": "genomic_tier",
+   "label": "genomic_tier [exact]",
+   "note": "own value",
+   "group": "own",
+   "n": 500,
+   "baseline_accuracy": 0.414,
+   "plugin_accuracy": 1.0,
+   "heldout_accuracy": 1.0,
+   "g_leakage_plugin_bits": 1.2723,
+   "g_leakage_heldout_bits": 1.2723,
+   "maximal_leakage_bits": 1.585,
+   "pml_median_bits": 1.7274,
+   "pml_p95_bits": 1.816,
+   "pml_max_bits": 1.816,
+   "pml_distribution": [
+    [
+     1.816,
+     142
+    ],
+    [
+     1.7274,
+     151
+    ],
+    [
+     1.2723,
+     207
+    ]
+   ],
+   "target_tier": 3,
+   "target_tier_name": "Non-anonymisable",
+   "threshold_bits": 0.3,
+   "verdict": "FAIL",
+   "share_over_limit": 1.0
+  },
+  {
+   "query": "genomic_tier",
+   "mode": "bucketed",
+   "target": "genomic_tier",
+   "label": "genomic_tier [bucketed]",
+   "note": "elevated / not",
+   "group": "own",
+   "n": 500,
+   "baseline_accuracy": 0.414,
+   "plugin_accuracy": 0.716,
+   "heldout_accuracy": 0.716,
+   "g_leakage_plugin_bits": 0.7903,
+   "g_leakage_heldout_bits": 0.7903,
+   "maximal_leakage_bits": 1.0,
+   "pml_median_bits": 0.5187,
+   "pml_p95_bits": 1.7274,
+   "pml_max_bits": 1.7274,
+   "pml_distribution": [
+    [
+     1.7274,
+     151
+    ],
+    [
+     0.5187,
+     349
+    ]
+   ],
+   "target_tier": 3,
+   "target_tier_name": "Non-anonymisable",
+   "threshold_bits": 0.3,
+   "verdict": "FAIL",
+   "share_over_limit": 1.0
+  },
+  {
+   "query": "genomic_prs",
+   "mode": "noisy",
+   "target": "genomic_tier",
+   "label": "genomic_prs [noisy] -> genomic_tier",
+   "note": "score + Laplace noise, b = 0.3",
+   "group": "own",
+   "n": 500,
+   "baseline_accuracy": 0.414,
+   "plugin_accuracy": 0.804,
+   "heldout_accuracy": 0.804,
+   "g_leakage_plugin_bits": 0.9576,
+   "g_leakage_heldout_bits": 0.9576,
+   "maximal_leakage_bits": 1.2865,
+   "pml_median_bits": 1.083,
+   "pml_p95_bits": 1.7886,
+   "pml_max_bits": 1.7886,
+   "pml_distribution": [
+    [
+     1.7886,
+     53
+    ],
+    [
+     1.7274,
+     50
+    ],
+    [
+     1.5834,
+     47
+    ],
+    [
+     1.5098,
+     50
+    ],
+    [
+     1.171,
+     50
+    ],
+    [
+     0.995,
+     53
+    ],
+    [
+     0.9727,
+     48
+    ],
+    [
+     0.9504,
+     50
+    ],
+    [
+     0.8764,
+     50
+    ],
+    [
+     0.8275,
+     49
+    ]
+   ],
+   "target_tier": 3,
+   "target_tier_name": "Non-anonymisable",
+   "threshold_bits": 0.3,
+   "verdict": "FAIL",
+   "share_over_limit": 1.0
+  },
+  {
+   "query": "genomic_prs",
+   "mode": "bucketed",
+   "target": "genomic_tier",
+   "label": "genomic_prs [bucketed] -> genomic_tier",
+   "note": "score above / below average",
+   "group": "own",
+   "n": 500,
+   "baseline_accuracy": 0.414,
+   "plugin_accuracy": 0.586,
+   "heldout_accuracy": 0.586,
+   "g_leakage_plugin_bits": 0.5013,
+   "g_leakage_heldout_bits": 0.5013,
+   "maximal_leakage_bits": 1.0,
+   "pml_median_bits": 0.9885,
+   "pml_p95_bits": 1.0116,
+   "pml_max_bits": 1.0116,
+   "pml_distribution": [
+    [
+     1.0116,
+     248
+    ],
+    [
+     0.9885,
+     252
+    ]
+   ],
+   "target_tier": 3,
+   "target_tier_name": "Non-anonymisable",
+   "threshold_bits": 0.3,
+   "verdict": "FAIL",
+   "share_over_limit": 1.0
+  },
+  {
+   "query": "primary_diagnosis",
+   "mode": "bucketed",
+   "target": "genomic_tier",
+   "label": "primary_diagnosis [bucketed] -> genomic_tier",
+   "note": "diagnosis reveals genome",
+   "group": "linkability",
+   "n": 500,
+   "baseline_accuracy": 0.414,
+   "plugin_accuracy": 0.47,
+   "heldout_accuracy": 0.47,
+   "g_leakage_plugin_bits": 0.183,
+   "g_leakage_heldout_bits": 0.183,
+   "maximal_leakage_bits": 0.572,
+   "pml_median_bits": 0.4413,
+   "pml_p95_bits": 0.7568,
+   "pml_max_bits": 0.7568,
+   "pml_distribution": [
+    [
+     0.7568,
+     194
+    ],
+    [
+     0.4413,
+     306
+    ]
+   ],
+   "target_tier": 3,
+   "target_tier_name": "Non-anonymisable",
+   "threshold_bits": 0.3,
+   "verdict": "PASS",
+   "share_over_limit": 1.0
+  },
+  {
+   "query": "medication_count",
+   "mode": "exact",
+   "target": "genomic_tier",
+   "label": "medication_count [exact] -> genomic_tier",
+   "note": "medication count reveals genome",
+   "group": "linkability",
+   "n": 500,
+   "baseline_accuracy": 0.414,
+   "plugin_accuracy": 0.462,
+   "heldout_accuracy": 0.442,
+   "g_leakage_plugin_bits": 0.1583,
+   "g_leakage_heldout_bits": 0.0944,
+   "maximal_leakage_bits": 0.4788,
+   "pml_median_bits": 0.5872,
+   "pml_p95_bits": 0.7302,
+   "pml_max_bits": 0.784,
+   "pml_distribution": [
+    [
+     0.784,
+     25
+    ],
+    [
+     0.7274,
+     54
+    ],
+    [
+     0.6768,
+     29
+    ],
+    [
+     0.6632,
+     46
+    ],
+    [
+     0.5872,
+     150
+    ],
+    [
+     0.1654,
+     196
+    ]
+   ],
+   "target_tier": 3,
+   "target_tier_name": "Non-anonymisable",
+   "threshold_bits": 0.3,
+   "verdict": "PASS",
+   "share_over_limit": 0.608
+  },
+  {
+   "query": "primary_diagnosis",
+   "mode": "exact",
+   "target": "psychosocial_risk",
+   "label": "primary_diagnosis [exact] -> psychosocial_risk",
+   "note": "diagnosis reveals psychosocial",
+   "group": "linkability",
+   "n": 500,
+   "baseline_accuracy": 0.88,
+   "plugin_accuracy": 0.88,
+   "heldout_accuracy": 0.88,
+   "g_leakage_plugin_bits": 0.0,
+   "g_leakage_heldout_bits": 0.0,
+   "maximal_leakage_bits": 0.2639,
+   "pml_median_bits": 0.0251,
+   "pml_p95_bits": 1.7149,
+   "pml_max_bits": 1.7149,
+   "pml_distribution": [
+    [
+     1.7149,
+     33
+    ],
+    [
+     0.4739,
+     30
+    ],
+    [
+     0.14,
+     33
+    ],
+    [
+     0.0882,
+     31
+    ],
+    [
+     0.0589,
+     32
+    ],
+    [
+     0.0551,
+     35
+    ],
+    [
+     0.0251,
+     306
+    ]
+   ],
+   "target_tier": 2,
+   "target_tier_name": "Pseudonymisable, not anonymisable in practice",
+   "threshold_bits": 0.8,
+   "verdict": "PASS",
+   "share_over_limit": 0.066
+  },
+  {
+   "query": "age_group",
+   "mode": "exact",
+   "target": "genomic_tier",
+   "label": "age_group [exact] -> genomic_tier",
+   "note": "age reveals genome",
+   "group": "linkability",
+   "n": 500,
+   "baseline_accuracy": 0.414,
+   "plugin_accuracy": 0.414,
+   "heldout_accuracy": 0.364,
+   "g_leakage_plugin_bits": 0.0,
+   "g_leakage_heldout_bits": 0.0,
+   "maximal_leakage_bits": 0.3563,
+   "pml_median_bits": 0.2723,
+   "pml_p95_bits": 0.4444,
+   "pml_max_bits": 0.4444,
+   "pml_distribution": [
+    [
+     0.4444,
+     146
+    ],
+    [
+     0.4432,
+     101
+    ],
+    [
+     0.2723,
+     106
+    ],
+    [
+     0.2602,
+     147
+    ]
+   ],
+   "target_tier": 3,
+   "target_tier_name": "Non-anonymisable",
+   "threshold_bits": 0.3,
+   "verdict": "PASS",
+   "share_over_limit": 0.494
+  }
+ ]
+}

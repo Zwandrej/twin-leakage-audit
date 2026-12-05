@@ -38,7 +38,7 @@ TIERS: tuple[SensitivityTier, ...] = (
     SensitivityTier(
         tier=1,
         name="Anonymisable",
-        attributes=("age", "age_group", "sex", "region"),
+        attributes=("age", "age_group", "sex", "region", "postal_area"),
         threshold_bits=2.5,
         condition=(
             "Capable of anonymisation (Recital 26 GDPR). Aggregated output with "
@@ -49,7 +49,10 @@ TIERS: tuple[SensitivityTier, ...] = (
     SensitivityTier(
         tier=2,
         name="Pseudonymisable, not anonymisable in practice",
-        attributes=("primary_diagnosis", "medication_count", "psychosocial_risk"),
+        attributes=(
+            "primary_diagnosis", "diabetes_status", "medication_count", "psychosocial_risk",
+            "hba1c", "bmi", "systolic_bp", "phq2",
+        ),
         threshold_bits=0.8,
         condition=(
             "Linked health records (Art. 4(5) GDPR). Individual-level access only "
@@ -71,8 +74,10 @@ TIERS: tuple[SensitivityTier, ...] = (
         ),
     ),
 )
-# The polygenic score stands in for the genomic layer of an integrated twin.
-# A score from commonly studied loci alone could be argued to be Tier 2 (§4.2).
+# The twin-llm cohorts have no genomic layer, so Tier 3 is exercised only by the
+# synthetic genomic extension, where a polygenic score stands in for the genomic
+# layer of an integrated twin. A score from commonly studied loci alone could be
+# argued to be Tier 2 (§4.2).
 
 _BY_ATTRIBUTE = {a: t for t in TIERS for a in t.attributes}
 

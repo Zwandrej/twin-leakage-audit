@@ -5,13 +5,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "twin-leakage-audit"
-version = "0.1.0"
-description = "Measure what digital health twin answers reveal, in bits, against a three-tier EHDS governance framework"
+version = "0.2.0"
+description = "Measure, in bits and per person, what digital health twin answers reveal, on the twin-llm reference cohorts, against a three-tier EHDS governance framework"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [{ name = "Andrej Zwitter" }]
-requires-python = ">=3.11"
+requires-python = ">=3.14"  # tarfile reads the twin-llm .tar.zst archives from 3.14
 keywords = ["privacy", "digital-health-twin", "EHDS", "quantitative-information-flow", "data-governance"]
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -29,6 +29,9 @@ Paper = "https://doi.org/10.21827/yoda.2026.43868"
 
 [project.scripts]
 twin-leakage-audit = "twin_leakage_audit.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
 
 [tool.setuptools.packages.find]
 include = ["twin_leakage_audit*"]

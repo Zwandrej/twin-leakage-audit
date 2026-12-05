@@ -1,0 +1,777 @@
+{
+ "spec": {
+  "query": "hba1c",
+  "target": "diabetes_status",
+  "title": "Noise hides the HbA1c value, not that there is one",
+  "answer": "latest HbA1c",
+  "unit": "%",
+  "scales": [
+   0.0,
+   0.05,
+   0.1,
+   0.2,
+   0.3,
+   0.5,
+   0.75,
+   1.0,
+   1.5,
+   2.0,
+   3.0,
+   5.0,
+   8.0
+  ],
+  "default_noise": 1.0
+ },
+ "n": 11551,
+ "n_with_value": 4879,
+ "target_tier": 2,
+ "threshold_bits": 0.8,
+ "rows": [
+  {
+   "noise_scale": 0.0,
+   "utility_r2": 1.0,
+   "g_leakage_plugin_bits": 0.6875,
+   "g_leakage_heldout_bits": 0.6875,
+   "pml_p95_bits": 2.2857,
+   "share_over_limit": 0.4224,
+   "heldout_accuracy": 0.9238,
+   "baseline_accuracy": 0.5736,
+   "pml_distribution": [
+    [
+     2.767,
+     496
+    ],
+    [
+     2.2857,
+     483
+    ],
+    [
+     2.2848,
+     447
+    ],
+    [
+     1.8309,
+     517
+    ],
+    [
+     1.8242,
+     480
+    ],
+    [
+     1.8049,
+     467
+    ],
+    [
+     1.788,
+     487
+    ],
+    [
+     1.7754,
+     485
+    ],
+    [
+     1.5921,
+     508
+    ],
+    [
+     1.0475,
+     509
+    ],
+    [
+     0.7436,
+     6672
+    ]
+   ]
+  },
+  {
+   "noise_scale": 0.05,
+   "utility_r2": 0.9958,
+   "g_leakage_plugin_bits": 0.6826,
+   "g_leakage_heldout_bits": 0.6826,
+   "pml_p95_bits": 2.2833,
+   "share_over_limit": 0.4224,
+   "heldout_accuracy": 0.9207,
+   "baseline_accuracy": 0.5736,
+   "pml_distribution": [
+    [
+     2.767,
+     488
+    ],
+    [
+     2.2833,
+     495
+    ],
+    [
+     2.173,
+     483
+    ],
+    [
+     1.8275,
+     492
+    ],
+    [
+     1.8201,
+     454
+    ],
+    [
+     1.7802,
+     523
+    ],
+    [
+     1.7556,
+     461
+    ],
+    [
+     1.7474,
+     470
+    ],
+    [
+     1.6805,
+     518
+    ],
+    [
+     1.0529,
+     495
+    ],
+    [
+     0.7436,
+     6672
+    ]
+   ]
+  },
+  {
+   "noise_scale": 0.1,
+   "utility_r2": 0.9835,
+   "g_leakage_plugin_bits": 0.6808,
+   "g_leakage_heldout_bits": 0.6808,
+   "pml_p95_bits": 2.2792,
+   "share_over_limit": 0.4224,
+   "heldout_accuracy": 0.9196,
+   "baseline_accuracy": 0.5736,
+   "pml_distribution": [
+    [
+     2.767,
+     493
+    ],
+    [
+     2.2792,
+     488
+    ],
+    [
+     2.1503,
+     483
+    ],
+    [
+     1.8013,
+     462
+    ],
+    [
+     1.7964,
+     478
+    ],
+    [
+     1.7651,
+     479
+    ],
+    [
+     1.7434,
+     482
+    ],
+    [
+     1.7394,
+     493
+    ],
+    [
+     1.7184,
+     535
+    ],
+    [
+     1.0744,
+     486
+    ],
+    [
+     0.7436,
+     6672
+    ]
+   ]
+  },
+  {
+   "noise_scale": 0.2,
+   "utility_r2": 0.9373,
+   "g_leakage_plugin_bits": 0.6661,
+   "g_leakage_heldout_bits": 0.6661,
+   "pml_p95_bits": 2.2296,
+   "share_over_limit": 0.4224,
+   "heldout_accuracy": 0.9102,
+   "baseline_accuracy": 0.5736,
+   "pml_distribution": [
+    [
+     2.767,
+     488
+    ],
+    [
+     2.2296,
+     492
+    ],
+    [
+     2.018,
+     484
+    ],
+    [
+     1.7797,
+     494
+    ],
+    [
+     1.7663,
+     466
+    ],
+    [
+     1.7151,
+     497
+    ],
+    [
+     1.7051,
+     484
+    ],
+    [
+     1.6936,
+     479
+    ],
+    [
+     1.6708,
+     499
+    ],
+    [
+     1.1139,
+     496
+    ],
+    [
+     0.7436,
+     6672
+    ]
+   ]
+  },
+  {
+   "noise_scale": 0.3,
+   "utility_r2": 0.8694,
+   "g_leakage_plugin_bits": 0.6448,
+   "g_leakage_heldout_bits": 0.6427,
+   "pml_p95_bits": 2.1462,
+   "share_over_limit": 0.4224,
+   "heldout_accuracy": 0.8956,
+   "baseline_accuracy": 0.5736,
+   "pml_distribution": [
+    [
+     2.767,
+     489
+    ],
+    [
+     2.1462,
+     489
+    ],
+    [
+     1.7848,
+     482
+    ],
+    [
+     1.7353,
+     489
+    ],
+    [
+     1.7314,
+     458
+    ],
+    [
+     1.7143,
+     482
+    ],
+    [
+     1.6867,
+     498
+    ],
+    [
+     1.5965,
+     510
+    ],
+    [
+     1.5769,
+     493
+    ],
+    [
+     1.0805,
+     489
+    ],
+    [
+     0.7436,
+     6672
+    ]
+   ]
+  },
+  {
+   "noise_scale": 0.5,
+   "utility_r2": 0.7066,
+   "g_leakage_plugin_bits": 0.6314,
+   "g_leakage_heldout_bits": 0.6314,
+   "pml_p95_bits": 2.0478,
+   "share_over_limit": 0.4224,
+   "heldout_accuracy": 0.8886,
+   "baseline_accuracy": 0.5736,
+   "pml_distribution": [
+    [
+     2.7283,
+     492
+    ],
+    [
+     2.0478,
+     484
+    ],
+    [
+     1.6843,
+     481
+    ],
+    [
+     1.6709,
+     481
+    ],
+    [
+     1.6532,
+     504
+    ],
+    [
+     1.6521,
+     493
+    ],
+    [
+     1.468,
+     476
+    ],
+    [
+     1.4322,
+     484
+    ],
+    [
+     1.3217,
+     482
+    ],
+    [
+     1.1532,
+     502
+    ],
+    [
+     0.7436,
+     6672
+    ]
+   ]
+  },
+  {
+   "noise_scale": 0.75,
+   "utility_r2": 0.5182,
+   "g_leakage_plugin_bits": 0.6126,
+   "g_leakage_heldout_bits": 0.6126,
+   "pml_p95_bits": 1.9728,
+   "share_over_limit": 0.4224,
+   "heldout_accuracy": 0.8771,
+   "baseline_accuracy": 0.5736,
+   "pml_distribution": [
+    [
+     2.5823,
+     491
+    ],
+    [
+     1.9728,
+     489
+    ],
+    [
+     1.6496,
+     487
+    ],
+    [
+     1.6322,
+     486
+    ],
+    [
+     1.5862,
+     491
+    ],
+    [
+     1.569,
+     480
+    ],
+    [
+     1.3669,
+     487
+    ],
+    [
+     1.3655,
+     493
+    ],
+    [
+     1.3252,
+     487
+    ],
+    [
+     1.1565,
+     488
+    ],
+    [
+     0.7436,
+     6672
+    ]
+   ]
+  },
+  {
+   "noise_scale": 1.0,
+   "utility_r2": 0.3782,
+   "g_leakage_plugin_bits": 0.5926,
+   "g_leakage_heldout_bits": 0.5926,
+   "pml_p95_bits": 1.8504,
+   "share_over_limit": 0.4224,
+   "heldout_accuracy": 0.865,
+   "baseline_accuracy": 0.5736,
+   "pml_distribution": [
+    [
+     2.4182,
+     489
+    ],
+    [
+     1.8504,
+     487
+    ],
+    [
+     1.6198,
+     496
+    ],
+    [
+     1.5733,
+     481
+    ],
+    [
+     1.5662,
+     487
+    ],
+    [
+     1.5411,
+     482
+    ],
+    [
+     1.3758,
+     484
+    ],
+    [
+     1.3657,
+     486
+    ],
+    [
+     1.3043,
+     497
+    ],
+    [
+     1.214,
+     490
+    ],
+    [
+     0.7436,
+     6672
+    ]
+   ]
+  },
+  {
+   "noise_scale": 1.5,
+   "utility_r2": 0.2145,
+   "g_leakage_plugin_bits": 0.5693,
+   "g_leakage_heldout_bits": 0.5693,
+   "pml_p95_bits": 1.9077,
+   "share_over_limit": 0.4224,
+   "heldout_accuracy": 0.8512,
+   "baseline_accuracy": 0.5736,
+   "pml_distribution": [
+    [
+     2.03,
+     490
+    ],
+    [
+     1.9077,
+     488
+    ],
+    [
+     1.5586,
+     492
+    ],
+    [
+     1.5488,
+     488
+    ],
+    [
+     1.4925,
+     482
+    ],
+    [
+     1.4044,
+     488
+    ],
+    [
+     1.4034,
+     487
+    ],
+    [
+     1.3888,
+     481
+    ],
+    [
+     1.2851,
+     486
+    ],
+    [
+     1.2529,
+     497
+    ],
+    [
+     0.7436,
+     6672
+    ]
+   ]
+  },
+  {
+   "noise_scale": 2.0,
+   "utility_r2": 0.1344,
+   "g_leakage_plugin_bits": 0.5503,
+   "g_leakage_heldout_bits": 0.547,
+   "pml_p95_bits": 1.7222,
+   "share_over_limit": 0.4224,
+   "heldout_accuracy": 0.8381,
+   "baseline_accuracy": 0.5736,
+   "pml_distribution": [
+    [
+     1.8586,
+     488
+    ],
+    [
+     1.7222,
+     491
+    ],
+    [
+     1.5016,
+     484
+    ],
+    [
+     1.4932,
+     497
+    ],
+    [
+     1.4599,
+     480
+    ],
+    [
+     1.4124,
+     488
+    ],
+    [
+     1.4061,
+     488
+    ],
+    [
+     1.3953,
+     487
+    ],
+    [
+     1.381,
+     485
+    ],
+    [
+     1.2035,
+     491
+    ],
+    [
+     0.7436,
+     6672
+    ]
+   ]
+  },
+  {
+   "noise_scale": 3.0,
+   "utility_r2": 0.0658,
+   "g_leakage_plugin_bits": 0.5403,
+   "g_leakage_heldout_bits": 0.5377,
+   "pml_p95_bits": 1.4596,
+   "share_over_limit": 0.4224,
+   "heldout_accuracy": 0.8327,
+   "baseline_accuracy": 0.5736,
+   "pml_distribution": [
+    [
+     1.6847,
+     487
+    ],
+    [
+     1.4596,
+     484
+    ],
+    [
+     1.4421,
+     491
+    ],
+    [
+     1.4417,
+     494
+    ],
+    [
+     1.4092,
+     481
+    ],
+    [
+     1.3924,
+     488
+    ],
+    [
+     1.3843,
+     488
+    ],
+    [
+     1.382,
+     491
+    ],
+    [
+     1.3065,
+     489
+    ],
+    [
+     1.1997,
+     486
+    ],
+    [
+     0.7436,
+     6672
+    ]
+   ]
+  },
+  {
+   "noise_scale": 5.0,
+   "utility_r2": 0.0257,
+   "g_leakage_plugin_bits": 0.5403,
+   "g_leakage_heldout_bits": 0.5403,
+   "pml_p95_bits": 1.4193,
+   "share_over_limit": 0.4224,
+   "heldout_accuracy": 0.8342,
+   "baseline_accuracy": 0.5736,
+   "pml_distribution": [
+    [
+     1.5227,
+     488
+    ],
+    [
+     1.4193,
+     487
+    ],
+    [
+     1.4004,
+     488
+    ],
+    [
+     1.3721,
+     488
+    ],
+    [
+     1.3545,
+     487
+    ],
+    [
+     1.3432,
+     488
+    ],
+    [
+     1.323,
+     487
+    ],
+    [
+     1.2253,
+     492
+    ],
+    [
+     1.2075,
+     485
+    ],
+    [
+     1.1583,
+     489
+    ],
+    [
+     0.7436,
+     6672
+    ]
+   ]
+  },
+  {
+   "noise_scale": 8.0,
+   "utility_r2": 0.0108,
+   "g_leakage_plugin_bits": 0.5403,
+   "g_leakage_heldout_bits": 0.5403,
+   "pml_p95_bits": 1.3783,
+   "share_over_limit": 0.4224,
+   "heldout_accuracy": 0.8342,
+   "baseline_accuracy": 0.5736,
+   "pml_distribution": [
+    [
+     1.3802,
+     488
+    ],
+    [
+     1.3783,
+     487
+    ],
+    [
+     1.3751,
+     487
+    ],
+    [
+     1.3515,
+     488
+    ],
+    [
+     1.3294,
+     487
+    ],
+    [
+     1.2893,
+     489
+    ],
+    [
+     1.217,
+     489
+    ],
+    [
+     1.214,
+     489
+    ],
+    [
+     1.1938,
+     488
+    ],
+    [
+     1.1689,
+     487
+    ],
+    [
+     0.7436,
+     6672
+    ]
+   ]
+  }
+ ],
+ "floor": {
+  "g_leakage_plugin_bits": 0.5403,
+  "g_leakage_heldout_bits": 0.5403,
+  "pml_p95_bits": 1.2434,
+  "share_over_limit": 0.4224,
+  "heldout_accuracy": 0.8342,
+  "baseline_accuracy": 0.5736,
+  "pml_distribution": [
+   [
+    1.2434,
+    4879
+   ],
+   [
+    0.7436,
+    6672
+   ]
+  ]
+ }
+}

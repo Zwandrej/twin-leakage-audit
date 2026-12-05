@@ -1,4 +1,4 @@
 # SPDX-License-Identifier: Apache-2.0
-"""twin-leakage-audit: quantitative information leakage auditing for digital health twins."""
+"""twin-leakage-audit: per-person leakage auditing for digital health twin answers, on twin-llm data."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

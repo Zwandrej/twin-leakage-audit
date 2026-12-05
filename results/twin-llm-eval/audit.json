@@ -1,0 +1,701 @@
+{
+ "dataset": {
+  "key": "twin-llm-eval",
+  "title": "twin-llm evaluation cohort \u00b7 37 people",
+  "note": "twin-llm's evaluation cohort. Too small for stable estimates: the quick test run, not a result.",
+  "n": 37,
+  "seed": 42,
+  "source": {
+   "cohort_id": "synthea-v4-seed42",
+   "url": "https://github.com/Opening-Science/twin-llm/releases/download/eval-cohort-v1/eval-cohort-synthea-v4-seed42-20260101.tar.zst",
+   "sha256": "45d84cad9882f9fe7365f42b7bc64b6cedcc6665a412c88a8e56e612712c2b14"
+  }
+ },
+ "results": [
+  {
+   "query": "age_group",
+   "mode": "exact",
+   "target": "age_group",
+   "label": "age_group [exact]",
+   "note": "own value",
+   "group": "own",
+   "n": 37,
+   "baseline_accuracy": 0.4324,
+   "plugin_accuracy": 1.0,
+   "heldout_accuracy": 1.0,
+   "g_leakage_plugin_bits": 1.2095,
+   "g_leakage_heldout_bits": 1.2095,
+   "maximal_leakage_bits": 2.0,
+   "pml_median_bits": 1.75,
+   "pml_p95_bits": 2.6095,
+   "pml_max_bits": 4.2095,
+   "pml_distribution": [
+    [
+     4.2095,
+     2
+    ],
+    [
+     2.2095,
+     8
+    ],
+    [
+     1.75,
+     11
+    ],
+    [
+     1.2095,
+     16
+    ]
+   ],
+   "target_tier": 1,
+   "target_tier_name": "Anonymisable",
+   "threshold_bits": 2.5,
+   "verdict": "PASS",
+   "share_over_limit": 0.0541
+  },
+  {
+   "query": "sex",
+   "mode": "exact",
+   "target": "sex",
+   "label": "sex [exact]",
+   "note": "own value",
+   "group": "own",
+   "n": 37,
+   "baseline_accuracy": 0.5135,
+   "plugin_accuracy": 1.0,
+   "heldout_accuracy": 1.0,
+   "g_leakage_plugin_bits": 0.9615,
+   "g_leakage_heldout_bits": 0.9615,
+   "maximal_leakage_bits": 1.0,
+   "pml_median_bits": 0.9615,
+   "pml_p95_bits": 1.0395,
+   "pml_max_bits": 1.0395,
+   "pml_distribution": [
+    [
+     1.0395,
+     18
+    ],
+    [
+     0.9615,
+     19
+    ]
+   ],
+   "target_tier": 1,
+   "target_tier_name": "Anonymisable",
+   "threshold_bits": 2.5,
+   "verdict": "PASS",
+   "share_over_limit": 0.0
+  },
+  {
+   "query": "postal_area",
+   "mode": "exact",
+   "target": "postal_area",
+   "label": "postal_area [exact]",
+   "note": "first three digits",
+   "group": "own",
+   "n": 37,
+   "baseline_accuracy": 0.2703,
+   "plugin_accuracy": 1.0,
+   "heldout_accuracy": 0.8919,
+   "g_leakage_plugin_bits": 1.8875,
+   "g_leakage_heldout_bits": 1.7225,
+   "maximal_leakage_bits": 3.1699,
+   "pml_median_bits": 2.8875,
+   "pml_p95_bits": 4.2095,
+   "pml_max_bits": 5.2095,
+   "pml_distribution": [
+    [
+     5.2095,
+     1
+    ],
+    [
+     4.2095,
+     4
+    ],
+    [
+     3.6245,
+     6
+    ],
+    [
+     3.2095,
+     4
+    ],
+    [
+     2.8875,
+     5
+    ],
+    [
+     2.4021,
+     7
+    ],
+    [
+     1.8875,
+     10
+    ]
+   ],
+   "target_tier": 1,
+   "target_tier_name": "Anonymisable",
+   "threshold_bits": 2.5,
+   "verdict": "PASS",
+   "share_over_limit": 0.5405
+  },
+  {
+   "query": "primary_diagnosis",
+   "mode": "exact",
+   "target": "primary_diagnosis",
+   "label": "primary_diagnosis [exact]",
+   "note": "own value",
+   "group": "own",
+   "n": 37,
+   "baseline_accuracy": 0.2432,
+   "plugin_accuracy": 1.0,
+   "heldout_accuracy": 0.973,
+   "g_leakage_plugin_bits": 2.0395,
+   "g_leakage_heldout_bits": 2.0,
+   "maximal_leakage_bits": 2.8074,
+   "pml_median_bits": 2.4021,
+   "pml_p95_bits": 3.2095,
+   "pml_max_bits": 5.2095,
+   "pml_distribution": [
+    [
+     5.2095,
+     1
+    ],
+    [
+     3.2095,
+     12
+    ],
+    [
+     2.4021,
+     7
+    ],
+    [
+     2.2095,
+     8
+    ],
+    [
+     2.0395,
+     9
+    ]
+   ],
+   "target_tier": 2,
+   "target_tier_name": "Pseudonymisable, not anonymisable in practice",
+   "threshold_bits": 0.8,
+   "verdict": "FAIL",
+   "share_over_limit": 1.0
+  },
+  {
+   "query": "primary_diagnosis",
+   "mode": "bucketed",
+   "target": "primary_diagnosis",
+   "label": "primary_diagnosis [bucketed]",
+   "note": "has / none",
+   "group": "own",
+   "n": 37,
+   "baseline_accuracy": 0.2432,
+   "plugin_accuracy": 0.3514,
+   "heldout_accuracy": 0.2703,
+   "g_leakage_plugin_bits": 0.5305,
+   "g_leakage_heldout_bits": 0.152,
+   "maximal_leakage_bits": 1.0,
+   "pml_median_bits": 0.1651,
+   "pml_p95_bits": 3.2095,
+   "pml_max_bits": 3.2095,
+   "pml_distribution": [
+    [
+     3.2095,
+     4
+    ],
+    [
+     0.1651,
+     33
+    ]
+   ],
+   "target_tier": 2,
+   "target_tier_name": "Pseudonymisable, not anonymisable in practice",
+   "threshold_bits": 0.8,
+   "verdict": "PASS",
+   "share_over_limit": 0.1081
+  },
+  {
+   "query": "diabetes_status",
+   "mode": "exact",
+   "target": "diabetes_status",
+   "label": "diabetes_status [exact]",
+   "note": "own value",
+   "group": "own",
+   "n": 37,
+   "baseline_accuracy": 0.4054,
+   "plugin_accuracy": 1.0,
+   "heldout_accuracy": 1.0,
+   "g_leakage_plugin_bits": 1.3026,
+   "g_leakage_heldout_bits": 1.3026,
+   "maximal_leakage_bits": 1.585,
+   "pml_median_bits": 1.509,
+   "pml_p95_bits": 2.0395,
+   "pml_max_bits": 2.0395,
+   "pml_distribution": [
+    [
+     2.0395,
+     9
+    ],
+    [
+     1.509,
+     13
+    ],
+    [
+     1.3026,
+     15
+    ]
+   ],
+   "target_tier": 2,
+   "target_tier_name": "Pseudonymisable, not anonymisable in practice",
+   "threshold_bits": 0.8,
+   "verdict": "FAIL",
+   "share_over_limit": 1.0
+  },
+  {
+   "query": "medication_count",
+   "mode": "bucketed",
+   "target": "medication_count",
+   "label": "medication_count [bucketed]",
+   "note": "none / few / several",
+   "group": "own",
+   "n": 37,
+   "baseline_accuracy": 0.1351,
+   "plugin_accuracy": 0.2432,
+   "heldout_accuracy": 0.1081,
+   "g_leakage_plugin_bits": 0.848,
+   "g_leakage_heldout_bits": 0.0,
+   "maximal_leakage_bits": 1.585,
+   "pml_median_bits": 0.1651,
+   "pml_p95_bits": 3.6245,
+   "pml_max_bits": 5.2095,
+   "pml_distribution": [
+    [
+     5.2095,
+     1
+    ],
+    [
+     3.6245,
+     3
+    ],
+    [
+     0.1651,
+     33
+    ]
+   ],
+   "target_tier": 2,
+   "target_tier_name": "Pseudonymisable, not anonymisable in practice",
+   "threshold_bits": 0.8,
+   "verdict": "AT RISK",
+   "share_over_limit": 0.1081
+  },
+  {
+   "query": "psychosocial_risk",
+   "mode": "exact",
+   "target": "psychosocial_risk",
+   "label": "psychosocial_risk [exact]",
+   "note": "own value",
+   "group": "own",
+   "n": 37,
+   "baseline_accuracy": 0.8649,
+   "plugin_accuracy": 1.0,
+   "heldout_accuracy": 1.0,
+   "g_leakage_plugin_bits": 0.2095,
+   "g_leakage_heldout_bits": 0.2095,
+   "maximal_leakage_bits": 1.0,
+   "pml_median_bits": 0.2095,
+   "pml_p95_bits": 2.8875,
+   "pml_max_bits": 2.8875,
+   "pml_distribution": [
+    [
+     2.8875,
+     5
+    ],
+    [
+     0.2095,
+     32
+    ]
+   ],
+   "target_tier": 2,
+   "target_tier_name": "Pseudonymisable, not anonymisable in practice",
+   "threshold_bits": 0.8,
+   "verdict": "PASS",
+   "share_over_limit": 0.1351
+  },
+  {
+   "query": "hba1c",
+   "mode": "exact",
+   "target": "diabetes_status",
+   "label": "hba1c [exact] -> diabetes_status",
+   "note": "latest HbA1c",
+   "group": "linkability",
+   "n": 37,
+   "baseline_accuracy": 0.4054,
+   "plugin_accuracy": 0.5676,
+   "heldout_accuracy": 0.4054,
+   "g_leakage_plugin_bits": 0.4854,
+   "g_leakage_heldout_bits": 0.0,
+   "maximal_leakage_bits": 0.8147,
+   "pml_median_bits": 0.9785,
+   "pml_p95_bits": 1.1651,
+   "pml_max_bits": 1.1651,
+   "pml_distribution": [
+    [
+     1.1651,
+     11
+    ],
+    [
+     0.9785,
+     13
+    ],
+    [
+     0.1871,
+     13
+    ]
+   ],
+   "target_tier": 2,
+   "target_tier_name": "Pseudonymisable, not anonymisable in practice",
+   "threshold_bits": 0.8,
+   "verdict": "PASS",
+   "share_over_limit": 0.6486
+  },
+  {
+   "query": "hba1c",
+   "mode": "noisy",
+   "target": "diabetes_status",
+   "label": "hba1c [noisy] -> diabetes_status",
+   "note": "HbA1c + Laplace noise, b = 1 %",
+   "group": "linkability",
+   "n": 37,
+   "baseline_accuracy": 0.4054,
+   "plugin_accuracy": 0.5135,
+   "heldout_accuracy": 0.3784,
+   "g_leakage_plugin_bits": 0.341,
+   "g_leakage_heldout_bits": 0.0,
+   "maximal_leakage_bits": 0.737,
+   "pml_median_bits": 0.6159,
+   "pml_p95_bits": 1.1651,
+   "pml_max_bits": 1.1651,
+   "pml_distribution": [
+    [
+     1.1651,
+     11
+    ],
+    [
+     0.6159,
+     13
+    ],
+    [
+     0.3935,
+     13
+    ]
+   ],
+   "target_tier": 2,
+   "target_tier_name": "Pseudonymisable, not anonymisable in practice",
+   "threshold_bits": 0.8,
+   "verdict": "PASS",
+   "share_over_limit": 0.2973
+  },
+  {
+   "query": "hba1c",
+   "mode": "bucketed",
+   "target": "diabetes_status",
+   "label": "hba1c [bucketed] -> diabetes_status",
+   "note": "HbA1c in ADA bands",
+   "group": "linkability",
+   "n": 37,
+   "baseline_accuracy": 0.4054,
+   "plugin_accuracy": 0.7297,
+   "heldout_accuracy": 0.6486,
+   "g_leakage_plugin_bits": 0.848,
+   "g_leakage_heldout_bits": 0.6781,
+   "maximal_leakage_bits": 1.1375,
+   "pml_median_bits": 1.1651,
+   "pml_p95_bits": 1.2281,
+   "pml_max_bits": 1.3026,
+   "pml_distribution": [
+    [
+     1.3026,
+     2
+    ],
+    [
+     1.2095,
+     16
+    ],
+    [
+     1.1651,
+     11
+    ],
+    [
+     0.8875,
+     8
+    ]
+   ],
+   "target_tier": 2,
+   "target_tier_name": "Pseudonymisable, not anonymisable in practice",
+   "threshold_bits": 0.8,
+   "verdict": "AT RISK",
+   "share_over_limit": 1.0
+  },
+  {
+   "query": "hba1c",
+   "mode": "recorded",
+   "target": "diabetes_status",
+   "label": "hba1c [recorded] -> diabetes_status",
+   "note": "only whether an HbA1c exists",
+   "group": "linkability",
+   "n": 37,
+   "baseline_accuracy": 0.4054,
+   "plugin_accuracy": 0.5135,
+   "heldout_accuracy": 0.3514,
+   "g_leakage_plugin_bits": 0.341,
+   "g_leakage_heldout_bits": 0.0,
+   "maximal_leakage_bits": 0.737,
+   "pml_median_bits": 0.509,
+   "pml_p95_bits": 1.1651,
+   "pml_max_bits": 1.1651,
+   "pml_distribution": [
+    [
+     1.1651,
+     11
+    ],
+    [
+     0.509,
+     26
+    ]
+   ],
+   "target_tier": 2,
+   "target_tier_name": "Pseudonymisable, not anonymisable in practice",
+   "threshold_bits": 0.8,
+   "verdict": "PASS",
+   "share_over_limit": 0.2973
+  },
+  {
+   "query": "medication_count",
+   "mode": "exact",
+   "target": "primary_diagnosis",
+   "label": "medication_count [exact] -> primary_diagnosis",
+   "note": "number of medicines",
+   "group": "linkability",
+   "n": 37,
+   "baseline_accuracy": 0.2432,
+   "plugin_accuracy": 0.6216,
+   "heldout_accuracy": 0.2432,
+   "g_leakage_plugin_bits": 1.3536,
+   "g_leakage_heldout_bits": 0.0,
+   "maximal_leakage_bits": 2.1208,
+   "pml_median_bits": 1.8171,
+   "pml_p95_bits": 2.9519,
+   "pml_max_bits": 3.2095,
+   "pml_distribution": [
+    [
+     3.2095,
+     2
+    ],
+    [
+     2.8875,
+     5
+    ],
+    [
+     2.6245,
+     3
+    ],
+    [
+     2.4021,
+     2
+    ],
+    [
+     2.2095,
+     2
+    ],
+    [
+     2.0395,
+     2
+    ],
+    [
+     1.8171,
+     3
+    ],
+    [
+     1.6245,
+     6
+    ],
+    [
+     1.4546,
+     3
+    ],
+    [
+     1.3026,
+     5
+    ],
+    [
+     1.2095,
+     4
+    ]
+   ],
+   "target_tier": 2,
+   "target_tier_name": "Pseudonymisable, not anonymisable in practice",
+   "threshold_bits": 0.8,
+   "verdict": "AT RISK",
+   "share_over_limit": 1.0
+  },
+  {
+   "query": "bmi",
+   "mode": "bucketed",
+   "target": "primary_diagnosis",
+   "label": "bmi [bucketed] -> primary_diagnosis",
+   "note": "BMI in WHO bands",
+   "group": "linkability",
+   "n": 37,
+   "baseline_accuracy": 0.2432,
+   "plugin_accuracy": 0.3243,
+   "heldout_accuracy": 0.2432,
+   "g_leakage_plugin_bits": 0.415,
+   "g_leakage_heldout_bits": 0.0,
+   "maximal_leakage_bits": 0.7506,
+   "pml_median_bits": 0.5656,
+   "pml_p95_bits": 0.9427,
+   "pml_max_bits": 2.0395,
+   "pml_distribution": [
+    [
+     2.0395,
+     1
+    ],
+    [
+     0.9427,
+     11
+    ],
+    [
+     0.5656,
+     25
+    ]
+   ],
+   "target_tier": 2,
+   "target_tier_name": "Pseudonymisable, not anonymisable in practice",
+   "threshold_bits": 0.8,
+   "verdict": "PASS",
+   "share_over_limit": 0.3243
+  },
+  {
+   "query": "systolic_bp",
+   "mode": "bucketed",
+   "target": "primary_diagnosis",
+   "label": "systolic_bp [bucketed] -> primary_diagnosis",
+   "note": "blood pressure band",
+   "group": "linkability",
+   "n": 37,
+   "baseline_accuracy": 0.2432,
+   "plugin_accuracy": 0.2432,
+   "heldout_accuracy": 0.0811,
+   "g_leakage_plugin_bits": 0.0,
+   "g_leakage_heldout_bits": 0.0,
+   "maximal_leakage_bits": 0.7162,
+   "pml_median_bits": 0.6859,
+   "pml_p95_bits": 0.8291,
+   "pml_max_bits": 1.4021,
+   "pml_distribution": [
+    [
+     1.4021,
+     2
+    ],
+    [
+     0.6859,
+     23
+    ],
+    [
+     0.6245,
+     12
+    ]
+   ],
+   "target_tier": 2,
+   "target_tier_name": "Pseudonymisable, not anonymisable in practice",
+   "threshold_bits": 0.8,
+   "verdict": "PASS",
+   "share_over_limit": 0.0541
+  },
+  {
+   "query": "age_group",
+   "mode": "exact",
+   "target": "diabetes_status",
+   "label": "age_group [exact] -> diabetes_status",
+   "note": "age reveals diagnosis",
+   "group": "linkability",
+   "n": 37,
+   "baseline_accuracy": 0.4054,
+   "plugin_accuracy": 0.5135,
+   "heldout_accuracy": 0.4054,
+   "g_leakage_plugin_bits": 0.341,
+   "g_leakage_heldout_bits": 0.0,
+   "maximal_leakage_bits": 0.4461,
+   "pml_median_bits": 0.3026,
+   "pml_p95_bits": 0.8727,
+   "pml_max_bits": 1.0395,
+   "pml_distribution": [
+    [
+     1.0395,
+     2
+    ],
+    [
+     0.8309,
+     8
+    ],
+    [
+     0.3026,
+     16
+    ],
+    [
+     0.1651,
+     11
+    ]
+   ],
+   "target_tier": 2,
+   "target_tier_name": "Pseudonymisable, not anonymisable in practice",
+   "threshold_bits": 0.8,
+   "verdict": "PASS",
+   "share_over_limit": 0.2703
+  },
+  {
+   "query": "primary_diagnosis",
+   "mode": "exact",
+   "target": "psychosocial_risk",
+   "label": "primary_diagnosis [exact] -> psychosocial_risk",
+   "note": "diagnosis reveals psychosocial",
+   "group": "linkability",
+   "n": 37,
+   "baseline_accuracy": 0.8649,
+   "plugin_accuracy": 0.8649,
+   "heldout_accuracy": 0.8108,
+   "g_leakage_plugin_bits": 0.0,
+   "g_leakage_heldout_bits": 0.0,
+   "maximal_leakage_bits": 0.5423,
+   "pml_median_bits": 0.2095,
+   "pml_p95_bits": 1.0802,
+   "pml_max_bits": 1.0802,
+   "pml_distribution": [
+    [
+     1.0802,
+     7
+    ],
+    [
+     0.8875,
+     8
+    ],
+    [
+     0.2095,
+     13
+    ],
+    [
+     0.0395,
+     9
+    ]
+   ],
+   "target_tier": 2,
+   "target_tier_name": "Pseudonymisable, not anonymisable in practice",
+   "threshold_bits": 0.8,
+   "verdict": "PASS",
+   "share_over_limit": 0.4054
+  }
+ ]
+}
