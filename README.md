@@ -102,9 +102,11 @@ Line 04 asks for.
 
 ### Interactive explorer
 
-[`results/explorer.html`](results/explorer.html) is a single file with no network access. Open it in a
-browser to change the tier limits and the noise level, inspect any answer, and see each person's
-exposure. It has a table view of every number.
+**[Open the live explorer](https://zwandrej.github.io/twin-leakage-audit/results/explorer.html)**
+to change the tier limits and the noise level, inspect any answer, and see each person's exposure.
+It has a table view of every number. The page is [`results/explorer.html`](results/explorer.html), a
+single file with no network access that `python demo.py --figures` rebuilds and that also works
+opened locally.
 
 ## Quick start
 
