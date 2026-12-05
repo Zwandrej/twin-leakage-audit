@@ -25,7 +25,7 @@ dev = ["pytest>=8"]
 
 [project.urls]
 Repository = "https://github.com/Zwandrej/twin-leakage-audit"
-Paper = "https://ugp.rug.nl/yoda/article/view/43868"
+Paper = "https://doi.org/10.21827/yoda.2026.43868"
 
 [project.scripts]
 twin-leakage-audit = "twin_leakage_audit.cli:main"

@@ -4,9 +4,9 @@ Three-tier governance for digital health twin answers.
 
 Tiers follow the anonymisability criterion of:
 
-  Zwitter, A. (2026, forthcoming). "Bringing Data Autonomy and Digital
-  Sovereignty to the European Health Data Space." Yearbook on Data Autonomy
-  1(1). Groningen University Press. https://ugp.rug.nl/yoda/article/view/43868
+  Zwitter, A. (2026). "Bringing Data Autonomy and Digital Sovereignty to the
+  European Health Data Space." Yearbook on Data Autonomy 1(1). University of
+  Groningen Press. https://doi.org/10.21827/yoda.2026.43868
 
   §3.2  layered data sensitivity: sensitivity follows linkability, not category
   §3.4  controlled data mobility: what may move depends on what is moved

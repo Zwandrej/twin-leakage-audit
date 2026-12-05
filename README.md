@@ -17,9 +17,9 @@ a person-held measure of what twin answers reveal.
 
 ## Normative basis
 
-> Zwitter, A. (2026, forthcoming). "Bringing Data Autonomy and Digital Sovereignty to the European
-> Health Data Space." *Yearbook on Data Autonomy* 1(1). Groningen University Press.
-> <https://ugp.rug.nl/yoda/article/view/43868>
+> Zwitter, A. (2026). "Bringing Data Autonomy and Digital Sovereignty to the European Health Data
+> Space." *Yearbook on Data Autonomy* 1(1). University of Groningen Press.
+> <https://doi.org/10.21827/yoda.2026.43868>
 
 | Paper | What the tool does with it |
 |---|---|
@@ -210,6 +210,21 @@ tests/           metric checks against analytic values, loader, rebuild of resul
   year    = {2026},
   url     = {https://github.com/Zwandrej/twin-leakage-audit},
   license = {Apache-2.0}
+}
+```
+
+The governance framework it implements:
+
+```bibtex
+@article{zwitter2026ehds,
+  author  = {Zwitter, Andrej},
+  title   = {Bringing Data Autonomy and Digital Sovereignty to the European Health Data Space},
+  journal = {Yearbook on Data Autonomy},
+  volume  = {1},
+  number  = {1},
+  year    = {2026},
+  doi     = {10.21827/yoda.2026.43868},
+  url     = {https://ugp.rug.nl/yoda/article/view/43868}
 }
 ```
 
