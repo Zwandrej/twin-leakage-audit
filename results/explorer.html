@@ -31,6 +31,9 @@ p { margin: 0; }
 a { color: inherit; }
 .controls { display: flex; flex-wrap: wrap; gap: 20px; align-items: end; margin: 24px 0 16px;
   padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.cardctl { display: flex; align-items: center; gap: 10px; margin: 10px 0 2px; font-size: 12px; color: var(--ink2); }
+.cardctl input[type=range] { width: 260px; accent-color: var(--s1); }
+.cardctl b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; min-width: 44px; }
 .controls label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink2); }
 .controls input[type=number] { width: 76px; }
 .controls input, .controls select { font: inherit; color: var(--ink); background: var(--surface);
@@ -97,7 +100,6 @@ footer p + p { margin-top: 6px; }
     <label>Tier 1 limit (bits)<input id="lim1" type="number" min="0" step="0.05"></label>
     <label>Tier 2 limit (bits)<input id="lim2" type="number" min="0" step="0.05"></label>
     <label>Tier 3 limit (bits)<input id="lim3" type="number" min="0" step="0.05"></label>
-    <label id="noiseCtl">Noise b = <span id="bval"></span><input id="noise" type="range" min="0" step="1"></label>
     <label>Per-person view<select id="pick"></select></label>
   </div>
   <p class="dsnote" id="dsnote"></p>
@@ -122,6 +124,7 @@ footer p + p { margin-top: 6px; }
   <section class="card" id="cardA">
     <h2 id="aTitle"></h2>
     <p class="sub" id="aSub"></p>
+    <label class="cardctl" id="noiseCtl">Noise b<input id="noise" type="range" min="0" step="1"><b id="bval"></b></label>
     <div class="legend">
       <span class="key"><svg width="12" height="12"><circle cx="6" cy="6" r="4" class="s1-dot"/></svg>cohort average (held-out g-leakage)</span>
       <span class="key"><svg width="12" height="12"><circle cx="6" cy="6" r="4" class="s2-dot"/></svg>95th-percentile person (PML)</span>
