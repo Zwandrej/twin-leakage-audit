@@ -19,13 +19,24 @@ def write_explorer(bundles: list[dict], path: Path, thresholds: dict[int, float]
         })
     data = {
         "datasets": datasets,
-        "tiers": [{"tier": t.tier, "name": t.name, "condition": t.condition} for t in TIERS],
+        "tiers": [
+            {"tier": t.tier, "name": t.name, "summary": t.summary, "condition": t.condition,
+             "attributes": [_LABELS.get(a, a.replace("_", " ")) for a in t.attributes if a not in ("age", "region")]}
+            for t in TIERS
+        ],
         "defaults": {str(t.tier): (thresholds or {}).get(t.tier, t.threshold_bits) for t in TIERS},
     }
     payload = json.dumps(data, separators=(",", ":")).replace("<", "\\u003c")
     path = Path(path)
     path.write_text(_PAGE.replace("__DATA__", payload), encoding="utf-8")
     return path
+
+
+_LABELS = {
+    "age_group": "age group", "postal_area": "postal area", "primary_diagnosis": "diagnosis",
+    "hba1c": "HbA1c", "bmi": "BMI", "systolic_bp": "systolic blood pressure",
+    "phq2": "PHQ-2 depression screen", "genomic_prs": "polygenic score", "genomic_tier": "genomic risk tier",
+}
 
 
 _PAGE = r"""<!DOCTYPE html>
@@ -105,6 +116,12 @@ table { border-collapse: collapse; width: 100%; margin-top: 12px; font-size: 12p
 th, td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--grid); }
 th:first-child, td:first-child { text-align: left; }
 th { color: var(--ink2); font-weight: 500; }
+.tiergrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 12px 0; }
+.tier { border-top: 2px solid var(--axis); padding-top: 8px; font-size: 12px; }
+.tier h3 { font-size: 13px; font-weight: 600; margin: 0 0 4px; }
+.tier p + p { margin-top: 6px; }
+.tier .lim { font-weight: 600; font-variant-numeric: tabular-nums; }
+.fine { color: var(--ink2); font-size: 12px; margin-bottom: 8px; }
 footer { margin-top: 24px; color: var(--ink2); font-size: 12px; }
 footer p + p { margin-top: 6px; }
 </style>
@@ -125,6 +142,17 @@ footer p + p { margin-top: 6px; }
     <label>Per-person view<select id="pick"></select></label>
   </div>
   <p class="dsnote" id="dsnote"></p>
+
+  <section class="card" id="tiers">
+    <h2>The three tiers and their limits</h2>
+    <p class="sub">The framework (§4.2) sorts health data by how far it can be anonymised. An answer is judged by
+      the tier of the attribute it reveals something about, not by what it states: an age group is Tier 1 data,
+      but what it reveals about diabetes status is held to the Tier 2 limit.</p>
+    <div class="tiergrid" id="tierGrid"></div>
+    <p class="fine">A limit of <i>t</i> bits means an answer may make a right guess about the attribute at most
+      2<sup><i>t</i></sup> times as likely as it was before the answer. The limits are illustrative policy
+      settings, not taken from the paper, which defines the tiers qualitatively; change them above.</p>
+  </section>
 
   <div class="tiles">
     <div class="tile"><div class="label">Answers over their limit</div><div class="value" id="tFail"></div><div class="note" id="tFailNote"></div></div>
@@ -466,8 +494,22 @@ function drawTable() {
     rows.map((row) => "<tr>" + row.map((c) => `<td>${esc(c)}</td>`).join("") + "</tr>").join("") + "</tbody>";
 }
 
+// ---------------------------------------------------------------- tiers
+function buildTiers() {
+  $("#tierGrid").innerHTML = D.tiers.map((t) =>
+    `<div class="tier"><h3>Tier ${t.tier} · ${esc(t.name)}</h3><p>${esc(t.summary)}</p>` +
+    `<p class="sub">In this audit: ${esc(t.attributes.join(", "))}</p>` +
+    `<p class="sub" title="${esc(t.condition)}">Limit <span class="lim t-lim" data-tier="${t.tier}"></span></p></div>`).join("");
+}
+function drawTierLimits() {
+  for (const s of document.querySelectorAll(".t-lim")) {
+    const v = state.lim[+s.dataset.tier];
+    s.textContent = `${v} bits: a guess at most ${(2 ** v).toFixed(2)}× as likely`;
+  }
+}
+
 function update() {
-  drawTiles();
+  drawTiles(); drawTierLimits();
   if (S) { drawA(); $("#bval").textContent = `${S.rows[state.b].noise_scale} ${S.spec.unit}`; }
   drawB(); drawC(); drawTable();
 }
@@ -504,6 +546,7 @@ DS.forEach((d, i) => { const o = document.createElement("option"); o.value = i; 
 dsSel.addEventListener("change", () => load(+dsSel.value));
 $("#pick").addEventListener("change", () => { state.sel = +$("#pick").value; update(); });
 $("#noise").addEventListener("input", () => { state.b = +$("#noise").value; update(); });
+buildTiers();
 load(0);
 </script>
 </body>

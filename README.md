@@ -32,6 +32,16 @@ switch between datasets, change the tier limits and the noise, and see each pers
 | §4.2 Three tiers by anonymisability | Assigns every attribute a tier and a leakage limit |
 | §4.3 Export verification in the SPE | The audit is that verification, in bits |
 
+The tiers sort health data by how far it can be anonymised. **Tier 1** can be anonymised
+(demographics); aggregated results may leave under a data permit. **Tier 2** can be pseudonymised but
+not anonymised in practice (linked clinical records: diagnoses, lab values, medications); individual-level
+data stays inside a secure processing environment. **Tier 3** cannot be anonymised at all (genomic and
+omics data, integrated personal models); individual-level data never leaves. Because sensitivity
+follows linkability (§3.2), an answer is judged by the tier of the attribute it reveals something about,
+not by what it states: an age group is Tier 1 data, but what it reveals about diabetes status is held to
+the Tier 2 limit. Re-identification research is the reason linkability matters: a handful of ordinary
+attributes single out almost anyone (Rocher, Hendrickx & de Montjoye 2019).
+
 | Tier (§4.2) | Attributes audited | Limit | Condition in the paper |
 |---|---|---|---|
 | 1 · Anonymisable | age group, sex, postal area | 2.5 bits | Aggregated output may move via HealthData@EU (Art. 75 EHDS) under a data permit (Art. 68) |
@@ -262,6 +272,27 @@ The governance framework it implements:
 
 The data: [Opening-Science/twin-llm](https://github.com/Opening-Science/twin-llm), synthetic cohorts
 generated with [Synthea](https://github.com/synthetichealth/synthea).
+
+## References
+
+- Alvim, M. S., Chatzikokolakis, K., Palamidessi, C. & Smith, G. (2012). Measuring information
+  leakage using generalized gain functions. *IEEE 25th Computer Security Foundations Symposium (CSF)*,
+  265–279. <https://doi.org/10.1109/CSF.2012.26>
+- Feldman, V. & Zrnic, T. (2021). Individual privacy accounting via a Rényi filter. *Advances in Neural
+  Information Processing Systems 34 (NeurIPS 2021)*. The per-person accounting the planned lifetime
+  ledger builds on, there for differential privacy.
+- Issa, I., Wagner, A. B. & Kamath, S. (2020). An operational approach to information leakage. *IEEE
+  Transactions on Information Theory* 66(3), 1625–1657.
+- Rocher, L., Hendrickx, J. M. & de Montjoye, Y.-A. (2019). Estimating the success of re-identifications
+  in incomplete datasets using generative models. *Nature Communications* 10, 3069.
+  <https://doi.org/10.1038/s41467-019-10933-3>
+- Saeidian, S., Cervia, G., Oechtering, T. J. & Skoglund, M. (2023). Pointwise maximal leakage. *IEEE
+  Transactions on Information Theory* 69(12), 8054–8080.
+- Smith, G. (2009). On the foundations of quantitative information flow. *Foundations of Software Science
+  and Computational Structures (FoSSaCS)*, LNCS 5504, 288–302.
+- Zwitter, A. (2026). Bringing Data Autonomy and Digital Sovereignty to the European Health Data Space.
+  *Yearbook on Data Autonomy* 1(1). University of Groningen Press.
+  <https://doi.org/10.21827/yoda.2026.43868>
 
 ## Licence
 

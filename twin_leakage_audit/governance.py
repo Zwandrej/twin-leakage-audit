@@ -32,6 +32,7 @@ class SensitivityTier:
     attributes: tuple[str, ...]
     threshold_bits: float
     condition: str
+    summary: str = ""  # plain-language definition, shown in the explorer
 
 
 TIERS: tuple[SensitivityTier, ...] = (
@@ -44,6 +45,10 @@ TIERS: tuple[SensitivityTier, ...] = (
             "Capable of anonymisation (Recital 26 GDPR). Aggregated output with "
             "rare-condition suppression may move via HealthData@EU (Art. 75 EHDS), "
             "under a data permit (Art. 68) and data minimisation (Art. 66)."
+        ),
+        summary=(
+            "Data that can be anonymised, such as demographics. Aggregated results may "
+            "leave the secure environment under a data permit."
         ),
     ),
     SensitivityTier(
@@ -60,6 +65,11 @@ TIERS: tuple[SensitivityTier, ...] = (
             "necessity justification; raw records leave only under HealthData@EU "
             "controls (Art. 75); GDPR Art. 9(2)(j)."
         ),
+        summary=(
+            "Linked clinical records: diagnoses, lab values, medications, screening scores. "
+            "They can be pseudonymised but not anonymised in practice, so individual-level "
+            "data stays inside a secure processing environment."
+        ),
     ),
     SensitivityTier(
         tier=3,
@@ -71,6 +81,12 @@ TIERS: tuple[SensitivityTier, ...] = (
             "models. Held only in the enhanced HDAB's regional SPE (Arts. 55, 73; "
             "Art. 51(4) additional safeguards). Individual-level data never leaves; "
             "only outputs verified as non-identifiable may be exported."
+        ),
+        summary=(
+            "Data that cannot be anonymised at all: genomic and omics data, integrated "
+            "personal models. Individual-level data never leaves; only outputs verified as "
+            "non-identifiable may. twin-llm has no such data, so only the genomic extension "
+            "tests this tier."
         ),
     ),
 )
